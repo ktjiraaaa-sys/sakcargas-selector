@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>รายชื่อรถยนต์ที่รองรับชุดแก๊สฉีดตรง KME + หัวฉีด FENIX / FENIX BLUE</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-3 sm:p-6 m-0">
+  <div class="max-w-6xl mx-auto space-y-4 min-w-0">
+    <!-- Header -->
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+      <div class="flex flex-wrap items-start justify-between gap-2">
+        <div class="space-y-1 min-w-0">
+          <h1 class="text-base sm:text-lg font-semibold text-[var(--foreground)]">
+            ฐานข้อมูลรถยนต์เครื่องฉีดตรงที่รองรับ KME NEVO-SKY + หัวฉีด FENIX / FENIX BLUE
+          </h1>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            อ้างอิงฐานข้อมูลทดสอบจริงจาก KME Poland (NEVO-SKY DIRECT Model 2, Model 3 และ NEVO-SKY DUAL) พร้อมคำนวณสเปกหัวฉีด FENIX BLUE เบื้องต้น
+          </p>
+        </div>
+        <span id="countBadge" class="text-xs font-mono px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] shrink-0">
+          569 รุ่น
+        </span>
+      </div>
+
+      <!-- Search & System Filter -->
+      <div class="flex flex-col sm:flex-row gap-2 pt-2">
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="ค้นหายี่ห้อ รุ่นรถ หรือรหัสเครื่องยนต์ (เช่น CR-V, CX-5, Camry, Almera, L15B, M20A, MG, Haval)..."
+          class="w-full min-w-0 px-3 py-2 text-xs sm:text-sm rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]"
+        />
+        <select
+          id="sysFilter"
+          class="px-3 py-2 text-xs sm:text-sm rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] shrink-0 focus:outline-none focus:border-[var(--primary)]"
+        >
+          <option value="ALL">ทุกระบบกล่อง (DIRECT + DUAL)</option>
+          <option value="SKY DIRECT">NEVO-SKY DIRECT (Model 2 / RL)</option>
+          <option value="SKY DIRECT M3">NEVO-SKY DIRECT (Model 3 ใหม่)</option>
+          <option value="SKY DUAL">NEVO-SKY DUAL (ฉีดตรง + ฉีดพอร์ต)</option>
+        </select>
+      </div>
+
+      <!-- Brand Filter Chips -->
+      <div id="chipBar" class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pt-1 pb-1 text-xs"></div>
+    </div>
+
+    <!-- Caution Notice -->
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 text-xs text-[var(--muted-foreground)] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div>
+        <strong class="text-[var(--warning)]">ข้อควรระวังจาก KME:</strong>
+        เครื่องแต่ละคันแม้รุ่นเดียวกันอาจใช้กล่องเบนซิน (Petrol ECU) คนละเฟิร์มแวร์ (เช่น Mazda Skyactiv / Honda 1.5 ต้องเช็กรุ่นกล่อง R vs RL และบางรุ่นต้องใส่อีมูเลเตอร์ EZP) ควรตรวจสอบรหัสเครื่องและกล่องเบนซินจริงก่อนติดตั้ง
+      </div>
+    </div>
+
+    <!-- Results Table (Desktop / Tablet) -->
+    <div class="hidden sm:block bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="border-b border-[var(--card-border)] bg-[var(--secondary)] text-[var(--secondary-foreground)]">
+              <th class="py-2.5 px-3 font-semibold">ยี่ห้อ</th>
+              <th class="py-2.5 px-3 font-semibold">รุ่นรถ</th>
+              <th class="py-2.5 px-3 font-semibold">ปี</th>
+              <th class="py-2.5 px-3 font-semibold">รหัสเครื่องยนต์</th>
+              <th class="py-2.5 px-3 font-semibold">ขนาด / ระบบเครื่อง</th>
+              <th class="py-2.5 px-3 font-semibold text-center">สูบ</th>
+              <th class="py-2.5 px-3 font-semibold text-right">แรงม้า (HP)</th>
+              <th class="py-2.5 px-3 font-semibold">ชุดกล่อง KME</th>
+              <th class="py-2.5 px-3 font-semibold">สเปกหัวฉีด FENIX BLUE</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody" class="divide-y divide-[var(--card-border)]"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Results Cards (Mobile < 640px) -->
+    <div id="mobileList" class="sm:hidden space-y-2"></div>
+
+    <!-- Pagination -->
+    <div class="flex items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] pb-4">
+      <span id="pageInfo"></span>
+      <div class="flex items-center gap-2">
+        <button id="prevBtn" class="px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] disabled:opacity-40">ก่อนหน้า</button>
+        <button id="nextBtn" class="px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] disabled:opacity-40">ถัดไป</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CARS = [["HONDA","CITY / CIVIC 1.0 TURBO","2020+","P10A (MED17)","1.0T VTEC TURBO","3","122","SKY DIRECT M3"],["NISSAN","ALMERA 1.0 TURBO","2020+","HRA0 (EMS3161)","1.0T IG-T","3","100","SKY DIRECT M3"],["NISSAN","KICKS / X-TRAIL E-POWER","2022+","KR15DDT","1.5T VC-TURBO","3","158","SKY DIRECT M3"],["NISSAN","X-TRAIL / SYLPHY / TEANA","2015+","MR20DD (HITACHI)","2.0 DIG","4","144","SKY DIRECT M3"],["MG","HS / ZS / MG5 / VS TURBO","2019+","15E4E / 15C4E / 15FDE","1.5T GDI","4","162","SKY DIRECT M3"],["MG","GS / HS 2.0 TURBO","2017+","20L4E / 20A4E","2.0T GDI","4","218","SKY DIRECT M3"],["HAVAL","H6 / JOLION 1.5T","2021+","GW4B15D / GW4B15L","1.5T GDI","4","150","SKY DIRECT M3"],["HAVAL","H6 / TANK 300 2.0T","2022+","GW4N20","2.0T GDI","4","204","SKY DIRECT M3"],["CHERY / OMODA","TIGGO / OMODA / JAECOO","2022+","SQRF4J16","1.6T GDI","4","197","SKY DIRECT M3"],["CHERY / OMODA","TIGGO 8 / JAECOO 2.0T","2023+","SQRF4J20","2.0T GDI","4","254","SKY DIRECT M3"],["BYD","SEALION 6 / SONG DM-I","2022+","BYD476ZQG","1.5T PHEV","4","139","SKY DIRECT M3"],["CHANGAN","CS55 / UNI-V / ALSVIN T","2022+","JL473ZQ7 / JL473ZQ9","1.4T / 1.5T","4","180","SKY DIRECT M3"],["GAC","AION / GS3 / EMPOW","2022+","4A15J1 / 4A15J2","1.5T GDI","4","177","SKY DIRECT M3"],["ACURA","MDX","2015–2019","J35Y5","3.5 V6","6","294","SKY DIRECT"],["ALFA ROMEO","156","2002","937 A1.000","2.0 JTS","4","166","SKY DIRECT"],["ALFA ROMEO","159","2007","939 A5.000","2.2 JTS","4","185","SKY DIRECT"],["ALFA ROMEO","159","2008","939 A6.000","1.9 JTS","4","160","SKY DIRECT"],["ALFA ROMEO","159","2008","939 A6.000","2.2 JTS","4","185","SKY DIRECT"],["ALFA ROMEO","GIULIA","2017","55273835","2.0 T","4","206","SKY DIRECT"],["ALFA ROMEO","GT","2009","-","2.0 JTS","4","165","SKY DIRECT"],["ALFA ROMEO","STELVIO","2017","55273835","2.0 T","4","283","SKY DIRECT"],["AUDI","A1","2012","CBZA","1.2 TFSI","4","86","SKY DIRECT"],["AUDI","A3","2005","BLF","1.6 FSI","4","116","SKY DIRECT"],["AUDI","A3","2006","AXX","2.0 TFSI","4","200","SKY DIRECT"],["AUDI","A3","2006","BVY","2.0 FSI","4","150","SKY DIRECT"],["AUDI","A3","2006","BVY","2.0 TFSI","4","150","SKY DIRECT"],["AUDI","A3","2014","CJSB","1.8 TFSI DUAL","4","180","SKY DUAL"],["AUDI","A3","2014","CZCB","1.4 TSI","4","125","SKY DIRECT"],["AUDI","A3","2016","CNSB DUAL","1.8 TFSI","4","170","SKY DUAL"],["AUDI","A3","2016","CNTC DUAL","2.0 TFSI","4","220","SKY DUAL"],["AUDI","A3","2020","DPCA","1.5 TFSI","4","150","SKY DIRECT"],["AUDI","A4","2003","AWA","2.0 FSI","4","150","SKY DIRECT"],["AUDI","A4","2005","BGB","2.0 TFSI","4","200","SKY DIRECT"],["AUDI","A4","2006","BUL","2.0 TFSI","4","220","SKY DIRECT"],["AUDI","A4","2009","CDNC","2.0 TFSI","4","211","SKY DIRECT"],["AUDI","A4","2010","CFKA","2.0 TFSI","4","180","SKY DIRECT"],["AUDI","A4","2012","CDHB","1.8 TFSI","4","160","SKY DIRECT"],["AUDI","A4","2012","CJEB DUAL","1.8 TFSI","4","170","SKY DUAL"],["AUDI","A4","2013","CPMA","2.0 TFSI","4","210","SKY DIRECT"],["AUDI","A4","2013","BPJ / BYK","2.0 TFSI","4","170","SKY DIRECT"],["AUDI","A4","2014","CAED","2.0 TFSI","4","220","SKY DIRECT"],["AUDI","A4","2014","CPMB","2.0 TFSI","4","220","SKY DIRECT"],["AUDI","A4","2015","CDNB","2.0 TFSI","4","180","SKY DIRECT"],["AUDI","A4","2015","CDHA","1.8 TFSI","4","120","SKY DIRECT"],["AUDI","A4","2017","CVKB DUAL","2.0 TFSI","4","190","SKY DUAL"],["AUDI","A4","2017","-","2.0 TFSI","4","200","SKY DIRECT"],["AUDI","A5","2011","CAEB","2.0 TFSI","4","211","SKY DIRECT"],["AUDI","A5","2013","CPMA","2.0 TFSI","4","211","SKY DIRECT"],["AUDI","A5","2015","CJEE","1.8 TFSI DUAL","4","177","SKY DUAL"],["AUDI","A5","2017","-","2.0 TFSI","4","210","SKY DIRECT"],["AUDI","A6","2005","BPJ / BYK","2.0 TFSI","4","170","SKY DIRECT"],["AUDI","A6","2007","BPJ","2.0 FSI","4","170","SKY DIRECT"],["AUDI","A6","2009","BPJ","2.0 TFSI","4","170","SKY DIRECT"],["AUDI","A6","2009","CAJA","3.0 TFSI","6","290","SKY DIRECT"],["AUDI","A6","2012","CDNB","2.0 TFSI","4","280","SKY DIRECT"],["AUDI","A6","2015","CYGA DUAL","1.8 TFSI","4","190","SKY DUAL"],["AUDI","A6","2015","CTUA","3.0 TFSI","6","310","SKY DIRECT"],["AUDI","A6","2017","CYNB","2.0 TFSI DUAL","4","252","SKY DUAL"],["AUDI","A6","2017","CYPA","2.0 TFSI DUAL","4","252","SKY DUAL"],["AUDI","A6","2017","CYNB","2.0 TFSI","4","252","SKY DIRECT"],["AUDI","Q3","2018","CCTA","2.0 TFSI","4","200","SKY DIRECT"],["AUDI","Q5","2010","CDNB","2.0 TFSI","4","180","SKY DIRECT"],["AUDI","Q5","2010","CALB","3.2 V6 FSI","6","270","SKY DIRECT"],["AUDI","Q5","2012","CDNC","2.0 TFSI","4","211","SKY DIRECT"],["AUDI","Q5","2012","CPMA","2.0 TFSI","4","211","SKY DIRECT"],["AUDI","Q5","2014","CNCD DUAL","2.0 TFSI","4","225","SKY DUAL"],["AUDI","Q5","2015","CNCD","2.0 TFSI DUAL","4","225","SKY DUAL"],["AUDI","Q5","2015","CPMB","2.0 TFSI","4","220","SKY DIRECT"],["AUDI","Q5","2016","CNCB","2.0 TFSI DUAL","4","180","SKY DUAL"],["AUDI","Q5","2017","-","2.0 TFSI DUAL","4","252","SKY DUAL"],["AUDI","Q5","2018","DJY","2.0 TFSI","4","252","SKY DIRECT"],["AUDI","Q5","2018","-","2.0 TFSI","4","190","SKY DIRECT"],["AUDI","Q5","2018","DAYB","2.0 TFSI","4","252","SKY DIRECT"],["AUDI","Q5","2018","DJYA","2.0 TFSI","4","252","SKY DIRECT"],["AUDI","Q5","2019","DNTA","2.0 TFSI","4","245","SKY DIRECT"],["AUDI","Q7","2007","BAR","4.2 FSI","8","350","SKY DIRECT"],["AUDI","Q7","2014","CJWB","3.0 TFSI","6","280","SKY DIRECT"],["AUDI","Q7","2015","CJTC","3.0 TFSI","6","272","SKY DIRECT"],["AUDI","Q7","2015","CJTC / CJWC","3.0 TFSI","6","272","SKY DIRECT"],["BMW","335I","2012","-","3.0","6","333","SKY DIRECT"],["BMW","5","2014","N20B20 F10","2.0 T","4","257","SKY DIRECT"],["BMW","528I","2013","-","2.0 TURBO","4","245","SKY DIRECT"],["BMW","528I","2014","-","2.0","4","245","SKY DIRECT"],["BMW","X3","2013","N20B20A","2.0T","4","184","SKY DIRECT"],["BMW","X3","2017","-","2.0 T","4","245","SKY DIRECT"],["BMW","X3","2018","B48","2.0T","4","252","SKY DIRECT"],["BMW","X3 F25","2014","N20 B20 A","2.0 TURBO","4","245","SKY DIRECT"],["BUICK","REGAL","2014","-","2.0 TURBO","4","250","SKY DIRECT"],["BYD","SONG","2019","BYD6470MT6A","1.5 T","4","150","SKY DIRECT"],["CADILLAC","SRX","2010","-","3.0","6","265","SKY DIRECT"],["CADILLAC","SRX","2012","LF1","3.6 V6","6","276","SKY DIRECT"],["CHANGAN","ALSVIN / MODEL 1.6","2023","-","1.6","4","117","SKY DIRECT"],["CHANGAN","CS35","2023","-","1.4 T","4","162","SKY DIRECT"],["CHANGAN","EADO","2020","-","1.4 T","4","155","SKY DIRECT"],["CHANGAN","RAETON CC 300T","2023","-","1.5 T","4","167","SKY DIRECT"],["CHANGAN","UNI-K","2023","JL486ZQ5","2.0 T","4","235","SKY DIRECT"],["CHEVROLET","CAMARO","2012","LGX","3.6","6","315","SKY DIRECT"],["CHEVROLET","CAMARO","2014–2019","-","3.6 V6","6","340","SKY DIRECT"],["CHEVROLET","CAMARO","2016","D20NFT","2.0 T","4","276","SKY DIRECT"],["CHEVROLET","CAPTIVA","2013","-","2.4","4","166","SKY DIRECT"],["CHEVROLET","EQUINOX","2011","-","2.4","4","185","SKY DIRECT"],["CHEVROLET","EQUINOX","2021–2023","-","2.0 T","4","260","SKY DIRECT"],["CHEVROLET","EQUINOX","2023","-","2.0 T SIDI","4","261","SKY DIRECT"],["CHEVROLET","MALIBU","2016","-","1.5 T","4","165","SKY DIRECT"],["CHEVROLET","MALIBU","2020–2023","-","2.0 T","4","262","SKY DIRECT"],["CHEVROLET","ORLANDO","2013","W2Q-413","2.4","4","185","SKY DIRECT"],["CHEVROLET","SILVERADO","2022","-","2.7 T V6","4","272","SKY DIRECT"],["CHEVROLET","TAHOE","2015–2023","-","5.3 V8","8","360","SKY DIRECT"],["CHEVROLET","TRACKER","2021","-","1.0 T","4","130","SKY DIRECT"],["CIRELLI","5","2023","-","1.5 T","4","177","SKY DIRECT"],["CIRELLI","FORTHING 7","2023","-","1.5 T","4","177","SKY DIRECT"],["CITROEN","BERLINGO","2017","-","1.2 T PURETECH","3","110","SKY DIRECT"],["CITROEN","C3","2011","-","1.6 THP","4","156","SKY DIRECT"],["CITROEN","C3","2020","-","1.2 T PURETECH","3","110","SKY DIRECT"],["CITROEN","C3 AIRCROSS","2018–2020","-","1.2 T PURETECH","3","130","SKY DIRECT"],["CITROEN","C4","2010","-","1.6 THP","4","150","SKY DIRECT"],["CITROEN","C4 GRAND PICASSO","2013","5FR","1.6 THP","4","156","SKY DIRECT"],["CITROEN","C4 GRAND PICASSO","2015","3D5GZ","1.6 THP","4","165","SKY DIRECT"],["CITROEN","GRAND C4 PICASSO","2018","-","1.2 T PURETECH","3","130","SKY DIRECT"],["CUPRA","ATECA","2020","-","2.0","4","295","SKY DIRECT"],["CUPRA","IBIZA","2016","DAJA","1.8 TSI DUAL","4","192","SKY DUAL"],["DACIA","DOKKER","2015","-","1.2 TCE","4","115","SKY DIRECT"],["DACIA","DUSTER","2016","-","1.2 TCE","4","125","SKY DIRECT"],["DACIA","DUSTER","2023","H5H","1.33 T","4","150","SKY DIRECT"],["DACIA","LODGY","2015","-","1.2 TCE","4","115","SKY DIRECT"],["DONGFENG","FORTHING T5 EVO","2022","4A95TD","1.5 T","4","197","SKY DIRECT"],["FIAT","500X","2019","-","1.0 T","3","120","SKY DIRECT"],["FORD","C-MAX","2013","-","1.6 ECOBOOST","4","150","SKY DIRECT"],["FORD","C-MAX","2013","-","1.0 ECOBOOST","3","100","SKY DIRECT"],["FORD","ECOSPORT","2020","-","2.0 TI-VCT","4","170","SKY DIRECT"],["FORD","EDGE","2015–2018","-","2.0 ECOBOOST","4","240","SKY DIRECT"],["FORD","ESCAPE","2013–2017","-","2.0 ECOBOOST","4","243","SKY DIRECT"],["FORD","ESCAPE","2016–2018","-","1.5 ECOBOOST","4","178","SKY DIRECT"],["FORD","ESCAPE","2017","-","1.6 ECOBOOST","4","180","SKY DIRECT"],["FORD","ESCAPE","2017","M9MA","1.5 ECOBOOST","4","182","SKY DIRECT"],["FORD","EXPLORER","2016","-","2.3 ECOBOOST","4","284","SKY DIRECT"],["FORD","EXPLORER","2017","-","3.5 ECOBOOST","6","370","SKY DIRECT"],["FORD","EXPLORER","2018","N38H","2.3 ECOBOOST","4","290","SKY DIRECT"],["FORD","EXPLORER","2020","-","3.0 ECOBOOST","6","401","SKY DIRECT"],["FORD","F-150","2017","-","3.5 ECOBOOST","6","370","SKY DIRECT"],["FORD","F-150","2022","DD2X","3.0 V6","6","288","SKY DIRECT"],["FORD","FIESTA","2019","-","1.0 ECOBOOST","3","100","SKY DIRECT"],["FORD","FOCUS","2013–2018","-","2.0 ECOBOOST","4","160","SKY DIRECT"],["FORD","FOCUS","2015–2018","-","2.0 TI-VCT","4","160","SKY DIRECT"],["FORD","FOCUS","2016","MGDA","2.0 TI-VCT","4","165","SKY DIRECT"],["FORD","FOCUS","2018","-","1.0 ECOBOOST","3","125","SKY DIRECT"],["FORD","FOCUS","2018–2019","-","1.5 ECOBOOST","4","160","SKY DIRECT"],["FORD","FOCUS","2019","B7DA","1.0 ECOBOOST","3","125","SKY DIRECT"],["FORD","FOCUS ST","2016","-","2.0 ECOBOOST","4","250","SKY DIRECT"],["FORD","FUSION","2012–2016","-","2.0 ECOBOOST","4","265","SKY DIRECT"],["FORD","FUSION","2013–2014","-","1.5 ECOBOOST","4","178","SKY DIRECT"],["FORD","FUSION","2013","-","1.6 ECOBOOST","4","182","SKY DIRECT"],["FORD","KUGA","2013","JQMA","1.6 ECOBOOST","4","150","SKY DIRECT"],["FORD","KUGA","2013","JTMA","1.6 ECOBOOST","4","182","SKY DIRECT"],["FORD","KUGA","2014–2016","-","2.0 ECOBOOST","4","243","SKY DIRECT"],["FORD","KUGA","2015–2018","-","1.5 ECOBOOST","4","182","SKY DIRECT"],["FORD","MONDEO","2013","-","1.6 ECOBOOST","4","160","SKY DIRECT"],["FORD","MONDEO","2013–2016","-","2.0 ECOBOOST","4","203","SKY DIRECT"],["FORD","MONDEO","2014","UNCA / UNCB / UNCE","1.5 ECOBOOST","4","160","SKY DIRECT"],["FORD","MONDEO","2014","UNCN","1.5 ECOBOOST","4","165","SKY DIRECT"],["FORD","MUSTANG","2015–2018","-","2.3 ECOBOOST","4","317","SKY DIRECT"],["FORD","S-MAX","2010–2014","-","2.0 ECOBOOST","4","177","SKY DIRECT"],["FORD","S-MAX","2014","-","1.6 ECOBOOST","4","160","SKY DIRECT"],["FORD","TERRITORY","2023","-","1.8 ECOBOOST","4","190","SKY DIRECT"],["FORD","TRANSIT","2018","-","1.0 ECOBOOST","3","101","SKY DIRECT"],["FORD","TRANSIT CONNECT","2019","B3GA","1.0 ECOBOOST","4","101","SKY DIRECT"],["GEELY","COOLRAY SX-11","2020","-","1.5 T","4","177","SKY DIRECT"],["GEELY","OKAVANGO","2023","HYBRID","1.5 T","4","190","SKY DIRECT"],["GMC","SIERRA","2014–2017","L83","5.3 V8","8","381","SKY DIRECT"],["GMC","SIERRA","2017","L86","6.2 V8","8","420","SKY DIRECT"],["GMC","YUKON","2015","L86","6.2 V8","8","410","SKY DIRECT"],["HAVAL","H6","2022","-","2.0 T-GDI","4","204","SKY DIRECT"],["HAVAL","JOLION","2023","-","1.5 T","4","150","SKY DIRECT"],["HONDA","CIVIC TYPE-R","2018","K20C1","2.0 T","4","320","SKY DIRECT"],["HONDA","CR-V","2015–2018","K24W9","2.4 EARTH DREAMS","4","188","SKY DIRECT"],["HONDA","CR-V","2018","L15BY","1.5 T VTEC TURBO","4","193","SKY DIRECT"],["HONDA","HR-V / CIVIC / ACCORD 1.5T","2020","L15B4 / L15B7","1.5 T","4","130","SKY DIRECT"],["HONDA","PILOT","2016–2017","J35Y6","3.5 V6","6","280","SKY DIRECT"],["HYUNDAI","ALCAZAR","2021","G4LH","1.5 T-GDI","4","120","SKY DIRECT"],["HYUNDAI","GENESIS","2018","G6DP","3.3 T-GDI","6","370","SKY DIRECT"],["HYUNDAI","GENESIS","2018","-","3.8 GDI","6","315","SKY DIRECT"],["HYUNDAI","I20","2019","-","1.0 T-GDI","3","100","SKY DIRECT"],["HYUNDAI","I30","2020","-","1.4 T-GDI","4","140","SKY DIRECT"],["HYUNDAI","I30N","2019","G4KH","2.0 T-GDI","4","275","SKY DIRECT"],["HYUNDAI","I40","2013","G4NC","2.0 GDI","4","177","SKY DIRECT"],["HYUNDAI","IX35","2012–2021","G4FD","1.6 GDI","4","135","SKY DIRECT"],["HYUNDAI","IX35","2014–2015","G4NC","2.0 GDI","4","166","SKY DIRECT"],["HYUNDAI","KONA","2018","G3LC","1.0 T-GDI","3","120","SKY DIRECT"],["HYUNDAI","SANTA FE","2015","G4NC","2.0 GDI","4","264","SKY DIRECT"],["HYUNDAI","SANTA FE","2016","G4KH","2.0 T-GDI","4","268","SKY DIRECT"],["HYUNDAI","SANTA FE","2019–2022","G4KN","2.5 GDI DUAL","4","191","SKY DUAL"],["HYUNDAI","SANTA FE","2023","-","2.5 T-GDI","4","281","SKY DIRECT"],["HYUNDAI","TUCSON","2015–2019","G4FD","1.6 GDI","4","135","SKY DIRECT"],["HYUNDAI","TUCSON","2016–2017","G4FJ","1.6 T-GDI","4","177","SKY DIRECT"],["HYUNDAI","TUCSON","2017","G4NC","2.0 GDI","4","166","SKY DIRECT"],["HYUNDAI","TUCSON","2020","G4KJ","2.4 GDI","4","188","SKY DIRECT"],["INFINITI","QX56 / QX80","2012–2019","-","5.6 V8","8","408","SKY DIRECT"],["INFINITI","QX60","2019","-","3.5 V6 DI","6","300","SKY DIRECT"],["JAGUAR","F-PACE","2016","-","3.0 V6","6","340","SKY DIRECT"],["JAGUAR","XE","2017","-","2.0 T","4","250","SKY DIRECT"],["JAGUAR","XF","2014–2017","B204T","2.0 T","4","241","SKY DIRECT"],["JEEP","COMPASS","2021","-","1.3 T","4","150","SKY DIRECT"],["JEEP","RENEGADE","2019","-","1.3 T","4","150","SKY DIRECT"],["JEEP","RENEGADE","2021","-","1.0T","3","120","SKY DIRECT"],["JETOUR","X70 PLUS","2024","-","1.6T","4","197","SKY DIRECT"],["KIA","CARNIVAL","2020","G6DT","3.3 GDI","6","293","SKY DIRECT"],["KIA","CARNIVAL","2020","-","3.5 GDI DUAL","6","272","SKY DUAL"],["KIA","CEED","2015","-","1.6 GDI","4","135","SKY DIRECT"],["KIA","CEED","2021","G3LC","1.0 T-GDI","3","120","SKY DIRECT"],["KIA","K5","2023","D06N","2.5 GDI DUAL","4","194","SKY DUAL"],["KIA","OPTIMA","2013","-","2.4 GDI","4","202","SKY DIRECT"],["KIA","OPTIMA","2018","G4FJ","1.6 T-GDI","4","177","SKY DIRECT"],["KIA","PROCEED","2021","G4FJ","1.6 T-GDI","4","204","SKY DIRECT"],["KIA","SELTOS","2021","-","1.4 T-GDI","4","140","SKY DIRECT"],["KIA","SORENTO","2013","-","2.0 GDI","4","204","SKY DIRECT"],["KIA","SORENTO","2014","-","2.4 GDI","4","192","SKY DIRECT"],["KIA","SORENTO","2016–2017","G4KH","2.0 T-GDI","4","277","SKY DIRECT"],["KIA","SORENTO","2016","-","3.3 GDI","6","290","SKY DIRECT"],["KIA","SOUL","2012–2016","G4FD","1.6 GDI","4","135","SKY DIRECT"],["KIA","SOUL","2017","G4FJ","1.6 T-GDI","4","204","SKY DIRECT"],["KIA","SPORTAGE","2010–2015","G4KH","2.0 T-GDI","4","260","SKY DIRECT"],["KIA","SPORTAGE","2014–2016","G4FD","1.6 GDI","4","135","SKY DIRECT"],["KIA","SPORTAGE","2014–2016","G4NC","2.0 GDI","4","166","SKY DIRECT"],["KIA","SPORTAGE","2018","G4FJ","1.6 T-GDI","4","177","SKY DIRECT"],["KIA","SPORTAGE","2020","G4KJ","2.4 GDI","4","185","SKY DIRECT"],["KIA","STINGER","2018","G6DP","3.3 T-GDI","6","378","SKY DIRECT"],["KIA","STINGER","2019","G4KL","2.0 T-GDI","4","247","SKY DIRECT"],["KIA","STONIC","2017","G3LC","1.0 T-GDI","3","120","SKY DIRECT"],["KIA","X-CEED","2021","G4LH","1.5 T-GDI","4","160","SKY DIRECT"],["LAND ROVER","DISCOVERY SPORT","2017","204PT","2.0 ECOBOOST","4","240","SKY DIRECT"],["LEXUS","GS300","2007–2008","3GR-FSE","3.0 / 3.5 V6","6","249","SKY DIRECT"],["LEXUS","GS300","2018","-","2.0T DUAL","4","245","SKY DUAL"],["LEXUS","IS250","2006–2010","-","2.5 / 3.0 V6","6","208","SKY DIRECT"],["LEXUS","NX200T / NX300","2017","-","2.0T DUAL","4","238","SKY DUAL"],["LEXUS","RX300","2017–2020","-","2.0T / 2.5T DUAL","4","238","SKY DUAL"],["LEXUS","RX500H","2023","-","2.4T DUAL","4","371","SKY DUAL"],["LINCOLN","NAVIGATOR","2022","-","3.5 T","6","454","SKY DIRECT"],["MAHINDRA","THAR","2022","-","2.0 T-GDI","4","190","SKY DIRECT"],["MAZDA","2","2016+","-","1.5 SKYACTIV-G (RL)","4","107","SKY DIRECT"],["MAZDA","3","2010","-","2.0 DISI (RL)","4","150","SKY DIRECT"],["MAZDA","3","2013–2019","PE-VPS","2.0 SKYACTIV-G (RL)","4","165","SKY DIRECT"],["MAZDA","3","2017+","PY-VPS","2.5 SKYACTIV-G (RL)","4","192","SKY DIRECT"],["MAZDA","5","2011","-","2.0 DISI (RL)","4","150","SKY DIRECT"],["MAZDA","6","2010–2019","PE6F / PEY7","2.0 SKYACTIV-G (RL)","4","165","SKY DIRECT"],["MAZDA","6","2016–2018","PY-VPS","2.5 SKYACTIV-G (RL)","4","194","SKY DIRECT"],["MAZDA","CX-3","2016–2019","PE-VPS","2.0 SKYACTIV-G (RL)","4","156","SKY DIRECT"],["MAZDA","CX-5","2012","-","1.5 SKYACTIV-G (RL)","4","165","SKY DIRECT"],["MAZDA","CX-5","2012–2021","PE-VPS / PECB","2.0 SKYACTIV-G (RL)","4","165","SKY DIRECT"],["MAZDA","CX-5","2014–2019","PY-VPS / PYN","2.5 SKYACTIV-G (RL)","4","194","SKY DIRECT"],["MAZDA","CX-7","2007–2009","L3-VDT","2.3T DISI TURBO (RL)","4","260","SKY DIRECT"],["MAZDA","CX-9","2009","-","2.3T DISI","4","260","SKY DIRECT"],["MAZDA","CX-9","2016–2017","PY-VPTS","2.5T SKYACTIV TURBO (RL)","4","250","SKY DIRECT"],["MERCEDES","C180 / C200 W204","2010–2012","M271.820","1.8 CGI (เช็กกล่องก่อนติด)","4","184","SKY DIRECT"],["MERCEDES","E200 W212","2010–2012","M271.860 EVO","1.8 CGI (เช็กกล่องก่อนติด)","4","184","SKY DIRECT"],["MITSUBISHI","ECLIPSE CROSS","2018+","4B40","1.5 T DUAL","4","163","SKY DUAL"],["MITSUBISHI","GRANDIS","2000","-","2.4 GDI","4","150","SKY DIRECT"],["MITSUBISHI","PAJERO PININ","2001","-","2.0 GDI","4","130","SKY DIRECT"],["NISSAN","ALTIMA","2021","-","2.0 VC-TURBO","4","248","SKY DIRECT"],["NISSAN","JUKE","2013–2016","MR16DDT","1.6 DIG-T","4","190","SKY DIRECT"],["NISSAN","JUKE","2016","HRA2DDT","1.2 DIG-T","4","115","SKY DIRECT"],["NISSAN","JUKE","2020–2022","HR10DDT","1.0 DIG-T","3","116","SKY DIRECT"],["NISSAN","NOTE","2015","HR12DDR","1.2 DIG-S","3","100","SKY DIRECT"],["NISSAN","PULSAR","2015","HRA2DDT","1.2 DIG-T","4","115","SKY DIRECT"],["NISSAN","QASHQAI","2014–2016","HRA2DDT","1.2 DIG-T","4","115","SKY DIRECT"],["NISSAN","QASHQAI","2016","-","1.6 DIG-T","4","163","SKY DIRECT"],["NISSAN","QASHQAI","2017–2019","MR20DD","2.0","4","150","SKY DIRECT"],["NISSAN","SENTRA","2021","-","2.0","4","147","SKY DIRECT"],["NISSAN","X-TRAIL","2018","-","1.6 DIG-T","4","163","SKY DIRECT"],["OPEL","ASTRA","2011","-","1.6 T","4","180","SKY DIRECT"],["OPEL","ASTRA","2016–2018","B14XFT / B14XFL","1.4 T","4","150","SKY DIRECT"],["OPEL","ASTRA","2020","-","1.2 T","3","110","SKY DIRECT"],["OPEL","CROSSLAND","2017","B12XHT","1.2 T","3","130","SKY DIRECT"],["OPEL","GRANDLAND","2019","-","1.2 T PURETECH","3","130","SKY DIRECT"],["OPEL","INSIGNIA","2009–2015","A20NHT / A20NFT","2.0 T","4","250","SKY DIRECT"],["OPEL","INSIGNIA","2014","-","1.6 T","4","170","SKY DIRECT"],["OPEL","INSIGNIA","2015–2019","-","1.5 T","4","170","SKY DIRECT"],["OPEL","ZAFIRA","2015","-","2.0 T","4","264","SKY DIRECT"],["PEUGEOT","2008","2016+","EB2","1.2 T PURETECH","3","110","SKY DIRECT"],["PEUGEOT","208","2013","5FV","1.6 THP","4","156","SKY DIRECT"],["PEUGEOT","3008","2009+","EP6","1.6 THP","4","156","SKY DIRECT"],["PEUGEOT","308","2008–2019","EP6","1.6 THP / GTI","4","262","SKY DIRECT"],["PEUGEOT","308","2015","EB2","1.2 T PURETECH","3","110","SKY DIRECT"],["PEUGEOT","5008","2017+","EP6FDT","1.6 THP","4","165","SKY DIRECT"],["PEUGEOT","508","2010–2017","EP6CDT (5FV)","1.6 THP","4","156","SKY DIRECT"],["RANGE ROVER","EVOQUE","2012","-","2.0 ECOBOOST / Si4","4","240","SKY DIRECT"],["RANGE ROVER","VOGUE / SPORT","-","-","5.0 V8 SUPERCHARGED","8","510","SKY DIRECT"],["RENAULT","CAPTUR","2013–2015","H5F","1.2 TCE","4","120","SKY DIRECT"],["RENAULT","CLIO / RS","2016","M5M 400","1.6 TCE","4","200","SKY DIRECT"],["RENAULT","ESPACE","2017–2019","M5M450","1.6 / 1.8 TCE","4","225","SKY DIRECT"],["RENAULT","KADJAR","2015–2017","H5FF408","1.2 TCE","4","130","SKY DIRECT"],["RENAULT","MEGANE","2014–2015","H5F","1.2 TCE","4","130","SKY DIRECT"],["RENAULT","MEGANE GT","2017","M5M450","1.6 TCE","4","205","SKY DIRECT"],["RENAULT","SCENIC","2014–2017","H5F404","1.2 TCE","4","130","SKY DIRECT"],["RENAULT","SCENIC","2021","H5H","1.33 TCE","4","140","SKY DIRECT"],["RENAULT","TALISMAN","2015–2016","M5M450","1.6 TCE","4","200","SKY DIRECT"],["SAAB","9-5","2011–2013","-","2.0 TURBO","4","220","SKY DIRECT"],["SEAT","ATECA","2017–2018","-","2.0 TSI DUAL","4","190","SKY DUAL"],["SEAT","IBIZA","2011–2014","CBZB / CHPA","1.2 / 1.4 TSI","4","140","SKY DIRECT"],["SEAT","IBIZA","2018","CHZJ","1.0 TSI","3","115","SKY DIRECT"],["SEAT","LEON","2017–2019","CHPA / DACA","1.4 / 1.5 TSI","4","140","SKY DIRECT"],["SEAT","LEON CUPRA","2014","-","2.0 TSI","4","360","SKY DIRECT"],["SEAT","TARRACO","2020","DNP","2.0 TSI","4","245","SKY DIRECT"],["SKODA","FABIA","2012–2017","CAXA / CJZD","1.2 / 1.4 TSI","4","122","SKY DIRECT"],["SKODA","FABIA","2018–2020","DKLA / DKR","1.0 TSI","3","109","SKY DIRECT"],["SKODA","KAMIQ","2023","DXDB","1.5 TSI","4","150","SKY DIRECT"],["SKODA","KAROQ","2018","CHZJ","1.0 TSI","3","115","SKY DIRECT"],["SKODA","KODIAQ","2017","CZEA","1.4 TSI","4","150","SKY DIRECT"],["SKODA","KODIAQ","2019","DKZ","2.0 TSI DUAL","4","190","SKY DUAL"],["SKODA","KODIAQ","2021–2022","DNNA / CZPA","2.0 TSI","4","190","SKY DIRECT"],["SKODA","OCTAVIA","2007–2021","BMY / CHPA / DADA","1.2 / 1.4 / 1.5 / 1.8 / 2.0 TSI","4","200","SKY DIRECT"],["SKODA","OCTAVIA","2017–2018","CHZD","1.0 TSI","3","115","SKY DIRECT"],["SKODA","SCALA","2023","DLA","1.0 TSI","3","110","SKY DIRECT"],["SKODA","SUPERB","2012–2019","CDAA / CZEA / DADA","1.4 / 1.5 / 1.8 / 2.0 TSI","4","280","SKY DIRECT"],["SKODA","SUPERB","2016–2017","CJX / CHHB / CJSC","1.8 / 2.0 TSI DUAL","4","280","SKY DUAL"],["SKODA","YETI","2009–2014","CDAA / CAXA / CBZB","1.2 / 1.4 / 1.8 TSI","4","170","SKY DIRECT"],["SSANGYONG","KORANDO","2020","G15DTF","1.5 T","4","163","SKY DIRECT"],["SSANGYONG","REXTON","2018","G20DTR","2.0 T","4","224","SKY DIRECT"],["SUBARU","XV / CROSSTREK","2018–2019","FB20D","2.0 BOXER DI","4","156","SKY DIRECT"],["SUBARU","FORESTER XT","2015–2017","FA20F","2.0 DIT BOXER TURBO","4","241","SKY DIRECT"],["SUBARU","IMPREZA","2017–2018","FB20","2.0 BOXER DI","4","156","SKY DIRECT"],["SUBARU","WRX","2017","FA20F","2.0 BOXER TURBO","4","272","SKY DIRECT"],["SUBARU","LEGACY","2021","FA24F","2.4T BOXER TURBO","4","260","SKY DIRECT"],["SUBARU","LEVORG","2016","FB16","1.6 DIT BOXER TURBO","4","170","SKY DIRECT"],["SUBARU","OUTBACK","2023","FB25","2.5 BOXER DI","4","169","SKY DIRECT"],["SUZUKI","SWIFT SPORT / SX4","2018","K14C","1.4T BOOSTERJET","4","140","SKY DIRECT"],["SUZUKI","SX4 S-CROSS","2019","K10C","1.0T BOOSTERJET","3","111","SKY DIRECT"],["TOYOTA","AVENSIS","2004–2008","1AZ-FSE / 2AZ-FSE","2.0 / 2.4 D-4","4","163","SKY DIRECT"],["TOYOTA","CAMRY","2019–2023","A25A-FXS / A25A-FKS","2.5 DYNAMIC FORCE DUAL","4","218","SKY DUAL"],["TOYOTA","C-HR","2019","8NR-FTS","1.2 TURBO (RL)","4","116","SKY DIRECT"],["TOYOTA","C-HR","2021","M20A-FXS","2.0 DYNAMIC FORCE DUAL","4","184","SKY DUAL"],["TOYOTA","COROLLA","2020","8NR-FTS","1.2 TURBO (RL)","4","116","SKY DIRECT"],["TOYOTA","RAV4","2019+","M20A-FKS","2.0 DYNAMIC FORCE DUAL","4","175","SKY DUAL"],["TOYOTA","YARIS (EU/JP)","2020–2024","M15A-FKS","1.5 DYNAMIC FORCE","3","125","SKY DIRECT"],["TOYOTA","YARIS CROSS (EU/JP)","2022–2023","M15A-FKS","1.5 DYNAMIC FORCE","3","125","SKY DIRECT"],["VOLVO","V70","2008–2011","B4204T6","2.0 GTDi TURBO","4","203","SKY DIRECT"],["VW","ARTEON","2016","-","2.0 TSI","4","190","SKY DIRECT"],["VW","ATLAS","2019","CDV","3.6 FSI V6","6","280","SKY DIRECT"],["VW","BEETLE / NEW BEETLE","2015","CBFA","1.8 / 2.0 TSI","4","211","SKY DIRECT"],["VW","CADDY","2012–2022","CBZB / CZCA / DPBC","1.2 / 1.4 / 1.5 TSI","4","130","SKY DIRECT"],["VW","GOLF / GTI","2005–2018","AXX / CAXA / CXDA / DAC","1.2 / 1.4 / 1.5 / 1.8 / 2.0 TSI","4","230","SKY DIRECT"],["VW","GOLF","2017","CJS","1.8 TSI DUAL","4","222","SKY DUAL"],["VW","JETTA","2006–2017","BVY / CBZB / CZT","1.2 / 1.4 / 2.0 TSI & FSI","4","150","SKY DIRECT"],["VW","PASSAT / CC","2006–2018","BWA / BZB / CCZB / CZD","1.4 / 1.8 / 2.0 TSI & FSI","4","211","SKY DIRECT"],["VW","PASSAT B8 / ALLTRACK","2016–2017","CHHB / CXDA / CJS","1.8 / 2.0 TSI DUAL","4","220","SKY DUAL"],["VW","POLO","2018","-","1.0 TSI","3","95","SKY DIRECT"],["VW","SCIROCCO","2009","CAVD","1.4 TSI","4","160","SKY DIRECT"],["VW","T-CROSS","2019","DKRF / DKL","1.0 TSI","3","115","SKY DIRECT"],["VW","T-ROC","2021","DPC","1.5 TSI","4","150","SKY DIRECT"],["VW","CARAVELLE / T5","2013","CJKB","2.0 TSI","4","150","SKY DIRECT"],["VW","TIGUAN","2009–2022","CAVA / CCTA / CZE / DGUA","1.4 / 2.0 TSI","4","210","SKY DIRECT"],["VW","TOURAN","2004–2011","BLF / BVY / AXW","1.4 TSI / 1.6 & 2.0 FSI","4","150","SKY DIRECT"]];
+
+    const THAI_POPULAR = new Set([
+      "TOYOTA","HONDA","MAZDA","NISSAN","MITSUBISHI","SUBARU","SUZUKI","LEXUS",
+      "MG","HAVAL","BYD","CHANGAN","CHERY / OMODA","GAC","GEELY","JETOUR",
+      "FORD","CHEVROLET","HYUNDAI","KIA","PEUGEOT","BMW","MERCEDES","VW","AUDI","VOLVO"
+    ]);
+
+    const CHIPS = [
+      { id: "ALL", label: "ทั้งหมด" },
+      { id: "THAI", label: "รุ่นที่มีในไทย" },
+      { id: "HONDA", label: "Honda" },
+      { id: "TOYOTA", label: "Toyota / Lexus" },
+      { id: "MAZDA", label: "Mazda Skyactiv" },
+      { id: "NISSAN", label: "Nissan" },
+      { id: "SUBARU", label: "Subaru / Mitsu / Suzuki" },
+      { id: "CHINA", label: "MG / Haval / รถจีน" },
+      { id: "FORD", label: "Ford / Chevy" },
+      { id: "KOREA", label: "Hyundai / Kia" },
+      { id: "EURO", label: "VW / Audi / BMW / Peugeot" }
+    ];
+
+    let activeChip = "THAI";
+    let page = 1;
+    const PAGE_SIZE = 25;
+
+    function getFenixSpec(cylStr, hpStr) {
+      const cyl = parseInt(cylStr, 10) || 4;
+      const hp = parseFloat(String(hpStr).replace(",", ".")) || 0;
+      const hpPerCyl = hp > 0 ? hp / cyl : 0;
+      let nozzle = "เช็กตามแรงม้า";
+      if (hpPerCyl > 0) {
+        if (hpPerCyl <= 25) nozzle = "Ø 1.6–1.8 mm";
+        else if (hpPerCyl <= 35) nozzle = "Ø 1.9–2.1 mm";
+        else if (hpPerCyl <= 45) nozzle = "Ø 2.2–2.4 mm";
+        else if (hpPerCyl <= 55) nozzle = "Ø 2.5–2.8 mm";
+        else nozzle = "Ø 2.9–3.0 mm (เต็มพิกัด)";
+      }
+      return `FENIX BLUE ${cyl} หัว (${nozzle})`;
+    }
+
+    function matchChip(row, chip) {
+      const b = row[0];
+      if (chip === "ALL") return true;
+      if (chip === "THAI") return THAI_POPULAR.has(b);
+      if (chip === "HONDA") return b === "HONDA";
+      if (chip === "TOYOTA") return b === "TOYOTA" || b === "LEXUS";
+      if (chip === "MAZDA") return b === "MAZDA";
+      if (chip === "NISSAN") return b === "NISSAN";
+      if (chip === "SUBARU") return ["SUBARU","MITSUBISHI","SUZUKI"].includes(b);
+      if (chip === "CHINA") return ["MG","HAVAL","BYD","CHANGAN","CHERY / OMODA","GAC","GEELY","JETOUR","DONGFENG","CIRELLI"].includes(b);
+      if (chip === "FORD") return ["FORD","CHEVROLET","GMC","CADILLAC","LINCOLN","JEEP"].includes(b);
+      if (chip === "KOREA") return ["HYUNDAI","KIA","SSANGYONG"].includes(b);
+      if (chip === "EURO") return ["VW","AUDI","BMW","MERCEDES","PEUGEOT","CITROEN","VOLVO","SKODA","SEAT","ALFA ROMEO","OPEL","RENAULT","JAGUAR","LAND ROVER","RANGE ROVER","FIAT"].includes(b);
+      return true;
+    }
+
+    function renderChips() {
+      const bar = document.getElementById("chipBar");
+      bar.innerHTML = CHIPS.map(c => {
+        const active = c.id === activeChip;
+        const cls = active
+          ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] font-medium"
+          : "bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]";
+        return `<button data-chip="${c.id}" class="px-3 py-1.5 rounded-full border transition-colors ${cls}">${c.label}</button>`;
+      }).join("");
+      bar.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeChip = btn.getAttribute("data-chip");
+          page = 1;
+          renderChips();
+          render();
+        });
+      });
+    }
+
+    function sysBadge(sys) {
+      if (sys === "SKY DUAL") {
+        return `<span class="px-2 py-0.5 rounded font-mono text-xs bg-[var(--secondary)] text-[var(--success)] font-medium">SKY DUAL</span>`;
+      }
+      if (sys === "SKY DIRECT M3") {
+        return `<span class="px-2 py-0.5 rounded font-mono text-xs bg-[var(--secondary)] text-[var(--primary)] font-medium">DIRECT M3</span>`;
+      }
+      return `<span class="px-2 py-0.5 rounded font-mono text-xs bg-[var(--secondary)] text-[var(--foreground)]">SKY DIRECT</span>`;
+    }
+
+    function render() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const sys = document.getElementById("sysFilter").value;
+
+      const filtered = CARS.filter(r => {
+        if (!matchChip(r, activeChip)) return false;
+        if (sys !== "ALL" && r[7] !== sys) return false;
+        if (q) {
+          const hay = `${r[0]} ${r[1]} ${r[2]} ${r[3]} ${r[4]} ${r[7]}`.toLowerCase();
+          return hay.includes(q);
+        }
+        return true;
+      });
+
+      document.getElementById("countBadge").textContent = `${filtered.length} รายการ`;
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+      if (page > totalPages) page = totalPages;
+      const start = (page - 1) * PAGE_SIZE;
+      const slice = filtered.slice(start, start + PAGE_SIZE);
+
+      const tbody = document.getElementById("tableBody");
+      const mobile = document.getElementById("mobileList");
+
+      if (slice.length === 0) {
+        const emptyMsg = `ไม่พบรุ่นรถที่ค้นหา ลองเปลี่ยนหมวดเป็น "ทั้งหมด" หรือค้นหาด้วยรหัสเครื่องยนต์`;
+        tbody.innerHTML = `<tr><td colspan="9" class="py-8 text-center text-[var(--muted-foreground)]">${emptyMsg}</td></tr>`;
+        mobile.innerHTML = `<div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-6 text-center text-xs text-[var(--muted-foreground)]">${emptyMsg}</div>`;
+      } else {
+        tbody.innerHTML = slice.map(r => {
+          const fenix = getFenixSpec(r[5], r[6]);
+          return `<tr class="hover:bg-[var(--secondary)]/40 transition-colors">
+            <td class="py-2.5 px-3 font-semibold text-[var(--foreground)] whitespace-nowrap">${r[0]}</td>
+            <td class="py-2.5 px-3 font-medium text-[var(--foreground)]">${r[1] || "-"}</td>
+            <td class="py-2.5 px-3 text-[var(--muted-foreground)] whitespace-nowrap">${r[2]}</td>
+            <td class="py-2.5 px-3 font-mono text-[var(--foreground)]">${r[3]}</td>
+            <td class="py-2.5 px-3 text-[var(--foreground)]">${r[4]}</td>
+            <td class="py-2.5 px-3 text-center font-mono">${r[5]}</td>
+            <td class="py-2.5 px-3 text-right font-mono">${r[6]}</td>
+            <td class="py-2.5 px-3 whitespace-nowrap">${sysBadge(r[7])}</td>
+            <td class="py-2.5 px-3 text-[var(--muted-foreground)] whitespace-nowrap">${fenix}</td>
+          </tr>`;
+        }).join("");
+
+        mobile.innerHTML = slice.map(r => {
+          const fenix = getFenixSpec(r[5], r[6]);
+          return `<div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-1.5 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-[var(--foreground)]">${r[0]} ${r[1]} <span class="font-normal text-[var(--muted-foreground)]">(${r[2]})</span></span>
+              ${sysBadge(r[7])}
+            </div>
+            <div class="flex flex-wrap gap-x-3 gap-y-1 text-[var(--muted-foreground)]">
+              <span>เครื่อง: <strong class="text-[var(--foreground)]">${r[4]}</strong></span>
+              <span>รหัส: <span class="font-mono text-[var(--foreground)]">${r[3]}</span></span>
+              <span>${r[5]} สูบ / ${r[6]} HP</span>
+            </div>
+            <div class="pt-1 border-t border-[var(--card-border)] text-[var(--muted-foreground)]">
+              หัวฉีดแนะนำ: <span class="text-[var(--foreground)] font-medium">${fenix}</span>
+            </div>
+          </div>`;
+        }).join("");
+      }
+
+      document.getElementById("pageInfo").textContent = filtered.length
+        ? `แสดง ${start + 1}–${Math.min(start + PAGE_SIZE, filtered.length)} จาก ${filtered.length} รายการ (หน้า ${page}/${totalPages})`
+        : `0 รายการ`;
+      document.getElementById("prevBtn").disabled = page <= 1;
+      document.getElementById("nextBtn").disabled = page >= totalPages;
+    }
+
+    document.getElementById("searchInput").addEventListener("input", () => { page = 1; render(); });
+    document.getElementById("sysFilter").addEventListener("change", () => { page = 1; render(); });
+    document.getElementById("prevBtn").addEventListener("click", () => { if (page > 1) { page--; render(); } });
+    document.getElementById("nextBtn").addEventListener("click", () => { page++; render(); });
+
+    renderChips();
+    render();
+  </script>
+</body>
+</html>
