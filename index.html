@@ -81,13 +81,12 @@ footer{padding:8px 16px 28px;color:var(--mut);font-size:.85rem}
 // ============================================================================
 const TIER_PRICE = {
   "EG_AV32": 0,       // EuropeGas Avance32 (4 สูบ ชุดประจำร้าน)
-  "AEB_MP48": 0,      // AEB MP48 3–4 สูบ (อิตาลี · DTC Gas)
-  "AEB_MP48_OBD": 0,  // AEB MP48 OBD 3–4 สูบ (อิตาลี · DTC Gas)
-  "AEB_MP6C": 0,      // AEB MP6C OBD 5–6 สูบ (อิตาลี · DTC Gas)
+  "AEB_MP48": 0,      // AEB MP48 3–4 สูบ (อิตาลี · หัวฉีดรางธรรมดา · DTC Gas)
+  "AEB_MP6C": 0,      // AEB MP6C OBD 5–6 สูบ (อิตาลี · หัวฉีดรางธรรมดา · DTC Gas)
   "KME_ECO": 0,       // KME NEVO-SKY JET ECO (4 สูบ)
   "KME_OBD": 0,       // KME NEVO-SKY JET OBD (4 สูบ)
   "KME_EXPERT_4": 0,  // KME NEVO-SKY JET EXPERT (4 สูบ)
-  "KME_EXPERT_6": 0,  // KME NEVO-SKY JET EXPERT (6 สูบ)
+  "KME_EXPERT_6": 0,  // KME NEVO-SKY JET EXPERT (5–6 สูบ)
   "KME_EXPERT_8": 0,  // KME NEVO-SKY JET EXPERT (8 สูบ)
   "KME_DIRECT_4": 0,  // KME NEVO-SKY DIRECT 3–4 สูบ (เครื่องฉีดตรง + หัวฉีด FENIX BLUE)
   "KME_DIRECT_M3": 0, // KME NEVO-SKY DIRECT MODEL 3 (เทอร์โบยุคใหม่ / รถจีน + หัวฉีด FENIX BLUE)
@@ -99,27 +98,24 @@ const TIER_PRICE = {
 const PRICE = {
   // ชุดประจำร้าน
   "X1": 0,
-  // กลุ่ม A (เครื่อง 1.0–1.6): KME ECO (A..), KME OBD (AO..), KME EXPERT (AE..), AEB MP48 (MA..), AEB OBD (OA..)
-  "A1": 0, "A2": 0, "A3": 0, "A4": 0, "A5": 0, "A6": 0,
-  "AO1": 0, "AO2": 0, "AO3": 0, "AO4": 0, "AO5": 0, "AO6": 0,
-  "AE1": 0, "AE2": 0, "AE3": 0, "AE4": 0, "AE5": 0, "AE6": 0,
-  "MA1": 0, "MA2": 0, "MA3": 0, "MA4": 0, "MA5": 0, "MA6": 0,
-  "OA1": 0, "OA2": 0, "OA3": 0, "OA4": 0, "OA5": 0, "OA6": 0,
-  // กลุ่ม B (เครื่อง 1.7–2.0)
-  "B1": 0, "B2": 0, "B3": 0, "B4": 0, "B5": 0, "B6": 0,
-  "BO1": 0, "BO2": 0, "BO3": 0, "BO4": 0, "BO5": 0, "BO6": 0,
-  "BE1": 0, "BE2": 0, "BE3": 0, "BE4": 0, "BE5": 0, "BE6": 0,
-  "MB1": 0, "MB2": 0, "MB3": 0, "MB4": 0, "MB5": 0, "MB6": 0,
-  "OB1": 0, "OB2": 0, "OB3": 0, "OB4": 0, "OB5": 0, "OB6": 0,
-  // กลุ่ม C (เครื่อง 2.0–2.7 กำลังสูง)
+  // กลุ่ม A (เครื่อง 1.0–1.6): KME ECO (A1–A8), KME OBD (AO1–AO8), KME EXPERT (AE1–AE8), AEB MP48 หัวฉีดธรรมดา (MA1–MA4)
+  "A1": 0, "A2": 0, "A3": 0, "A4": 0, "A5": 0, "A6": 0, "A7": 0, "A8": 0,
+  "AO1": 0, "AO2": 0, "AO3": 0, "AO4": 0, "AO5": 0, "AO6": 0, "AO7": 0, "AO8": 0,
+  "AE1": 0, "AE2": 0, "AE3": 0, "AE4": 0, "AE5": 0, "AE6": 0, "AE7": 0, "AE8": 0,
+  "MA1": 0, "MA2": 0, "MA3": 0, "MA4": 0,
+  // กลุ่ม B (เครื่อง 1.7–2.0): KME (8 แบบ/รุ่น), AEB MP48 หัวฉีดธรรมดา (MB1–MB4)
+  "B1": 0, "B2": 0, "B3": 0, "B4": 0, "B5": 0, "B6": 0, "B7": 0, "B8": 0,
+  "BO1": 0, "BO2": 0, "BO3": 0, "BO4": 0, "BO5": 0, "BO6": 0, "BO7": 0, "BO8": 0,
+  "BE1": 0, "BE2": 0, "BE3": 0, "BE4": 0, "BE5": 0, "BE6": 0, "BE7": 0, "BE8": 0,
+  "MB1": 0, "MB2": 0, "MB3": 0, "MB4": 0,
+  // กลุ่ม C (เครื่อง 2.0–2.7): KME (9 แบบ/รุ่น), AEB MP48 หัวฉีดธรรมดา (MC1–MC6)
   "C1": 0, "C2": 0, "C3": 0, "C4": 0, "C5": 0, "C6": 0, "C7": 0, "C8": 0, "C9": 0,
   "CO1": 0, "CO2": 0, "CO3": 0, "CO4": 0, "CO5": 0, "CO6": 0, "CO7": 0, "CO8": 0, "CO9": 0,
   "CE1": 0, "CE2": 0, "CE3": 0, "CE4": 0, "CE5": 0, "CE6": 0, "CE7": 0, "CE8": 0, "CE9": 0,
-  "MC1": 0, "MC2": 0, "MC3": 0, "MC4": 0, "MC5": 0, "MC6": 0, "MC7": 0, "MC8": 0, "MC9": 0,
-  "OC1": 0, "OC2": 0, "OC3": 0, "OC4": 0, "OC5": 0, "OC6": 0, "OC7": 0, "OC8": 0, "OC9": 0,
-  // กลุ่ม D (6 สูบ) และ D8 (8 สูบ)
+  "MC1": 0, "MC2": 0, "MC3": 0, "MC4": 0, "MC5": 0, "MC6": 0,
+  // กลุ่ม D (5–6 สูบ): KME EXPERT (D1–D12), AEB MP6C OBD หัวฉีดธรรมดา (MD1–MD8) และ D8 (8 สูบ D81–D812)
   "D1": 0, "D2": 0, "D3": 0, "D4": 0, "D5": 0, "D6": 0, "D7": 0, "D8": 0, "D9": 0, "D10": 0, "D11": 0, "D12": 0,
-  "MD1": 0, "MD2": 0, "MD3": 0, "MD4": 0, "MD5": 0, "MD6": 0, "MD7": 0, "MD8": 0, "MD9": 0, "MD10": 0, "MD11": 0, "MD12": 0,
+  "MD1": 0, "MD2": 0, "MD3": 0, "MD4": 0, "MD5": 0, "MD6": 0, "MD7": 0, "MD8": 0,
   "D81": 0, "D82": 0, "D83": 0, "D84": 0, "D85": 0, "D86": 0, "D87": 0, "D88": 0, "D89": 0, "D810": 0, "D811": 0, "D812": 0,
   // กลุ่ม E (ฉีดตรง KME DIRECT), E3 (ฉีดตรง MODEL 3), F (ฉีดตรง 6–8 สูบ), G (หัวฉีดคู่ KME DUAL)
   "E1": 0, "E2": 0, "E3": 0, "E4": 0, "E5": 0, "E6": 0, "E7": 0, "E8": 0, "E9": 0, "E10": 0, "E11": 0, "E12": 0, "E13": 0, "E14": 0, "E15": 0,
@@ -228,7 +224,8 @@ const CARS=[
 ["Camry","2.5","2016–2018","C","2AR-FE",181,""],
 ["Camry","2.5 ไฮบริด (โฉม ACV50)","2012–2018","C","2AR-FXE",160,"h"],
 ["Camry","2.5 โฉมใหม่ Dynamic Force","2018–2024","G","A25A-FKS / FKB",209,"d"],
-["Camry","2.5 ไฮบริด Dynamic Force","2018–ปัจจุบัน","G","A25A-FXS",178,"hdw"],
+["Camry","2.5 ไฮบริด Dynamic Force (XV70)","2018–2024","G","A25A-FXS",178,"hd"],
+["Camry","2.5 ไฮบริด โฉมใหม่ (XV80)","2024–ปัจจุบัน","G","A25A-FXS",186,"hdw"],
 ["Camry","3.0 V6","2002–2006","D","1MZ-FE",186,"v"],
 ["Camry","3.5 V6","2006–2012","D","2GR-FE",272,""],
 ["Prius","1.8 ไฮบริด","2010–2015","B","2ZR-FXE",99,"h"],
@@ -255,7 +252,8 @@ const CARS=[
 ["Ventury","2.7","2016–ราว 2019","C","2TR-FE",151,""],
 ["Alphard / Vellfire","2.4","ราว 2002–2014","C","2AZ-FE",170,"vy"],
 ["Alphard / Vellfire","2.5","2015–2023","C","2AR-FE",180,""],
-["Alphard / Vellfire","3.0–3.5 V6 (หัวฉีดพอร์ต)","ราว 2002–2017","D","1MZ-FE / 2GR-FE",275,"yc"],
+["Alphard / Vellfire","3.0 V6","2002–2008","D","1MZ-FE",220,"vy"],
+["Alphard / Vellfire","3.5 V6 (หัวฉีดพอร์ต)","2008–2017","D","2GR-FE",275,"yc"],
 ["Alphard / Vellfire","3.5 V6 D-4S","ราว 2018–2023","?","2GR-FKS",296,"dyc"],
 ["Alphard / Vellfire","2.4 / 2.5 ไฮบริด (โฉม 20/30)","ราว 2008–2023","C","2AZ-FXE / 2AR-FXE",152,"hy"],
 ["Alphard / Vellfire","2.5 ไฮบริด (โฉม 40 ใหม่)","2023–ปัจจุบัน","G","A25A-FXS",190,"hdw"],
@@ -296,7 +294,7 @@ const OTHER={
 ["Accord","2.0","2007–2013","B","R20A",0,"v"],
 ["Accord","2.4","2007–2013","C","K24Z",0,"v"],
 ["Accord","2.0 (G9)","2013–2019","B","R20A",155,"v"],
-["Accord","2.4 Earth Dreams (G9)","2013–2019","E","K24W",174,"epc"],
+["Accord","2.4 Earth Dreams (G9)","2013–2019","C","K24W4 (PGM-FI)",174,"vc"],
 ["Accord","2.0 ไฮบริด (G9 / G10)","2014–2023","B","LFA",145,"hv"],
 ["Accord","1.5 เทอร์โบ (G10)","2019–2023","E","L15B",190,"et"],
 ["Accord","2.0 e:HEV ไฮบริด (G11)","2023–ปัจจุบัน","E","LFD",147,"hetcw"],
@@ -309,16 +307,18 @@ const OTHER={
 ["CR-V","1.5 เทอร์โบ (G6)","2023–ปัจจุบัน","E","L15B",190,"etw"],
 ["CR-V","2.0 e:HEV ไฮบริด (G6)","2023–ปัจจุบัน","E","LFC",148,"hetcw"],
 ["HR-V","1.8","2014–2021","B","R18Z",141,"v"],
-["HR-V","1.5 e:HEV ไฮบริด","2022–ปัจจุบัน","E","LEC",106,"hevcw"],
+["HR-V","1.5 e:HEV ไฮบริด","2021–ปัจจุบัน","A","LEC (PGM-FI)",106,"hvcw"],
 ["BR-V","1.5","2016–2020","A","L15Z",0,"v"],
 ["BR-V","1.5","2022–ปัจจุบัน","A","L15Z",0,"v"],
 ["WR-V","1.5","2023–ปัจจุบัน","A","L15Z",121,"vc"],
 ["Mobilio","1.5","2014–2017","A","L15Z",0,"v"],
 ["Freed","1.5","2008–2016","A","L15A",0,"v"],
 ["Stream","2.0","2000–2006","B","K20A",0,"vc"],
+["StepWGN Spada","2.0","2012–2016","B","R20A",150,"vc"],
 ["Odyssey","2.3","1999–2003","C","F23A",0,"v"],
 ["Odyssey","2.4","2004–2013","C","K24A",0,"v"],
-["Odyssey","2.4 Earth Dreams","2013–2023","E","K24W",175,"epc"],
+["Odyssey","2.4 Earth Dreams (ศูนย์ไทย)","2014–2021","C","K24W (PGM-FI)",175,"vc"],
+["Odyssey","2.4 Absolute ฉีดตรง (นำเข้า)","2014–2022","E","K24W (DI)",190,"epc"],
 ["CR-Z","1.5 ไฮบริด","2010–2016","A","LEA",113,"hv"]
 ],
 "Mazda":[
@@ -326,7 +326,6 @@ const OTHER={
 ["323 Protegé","1.8","2000–2004","B","FP",0,"c"],
 ["Mazda2","1.5","2009–2014","A","ZY-VE",0,"v"],
 ["Mazda2","1.3 Skyactiv-G","2015–ปัจจุบัน","E","P3-VPS",93,"er"],
-["Mazda2","1.5 Skyactiv-G (นำเข้า/บางรุ่น)","2015–ปัจจุบัน","E","P5-VPS",107,"er"],
 ["Mazda3","1.6","2004–2014","A","Z6",0,"v"],
 ["Mazda3","2.0","2004–2014","B","LF",0,"v"],
 ["Mazda3","2.0 Skyactiv-G","2014–2019","E","PE-VPS",165,"erp"],
@@ -337,7 +336,10 @@ const OTHER={
 ["CX-5","2.5 Skyactiv-G","2013–ปัจจุบัน","E","PY-VPS",194,"erp"],
 ["CX-5","2.5 เทอร์โบ Skyactiv-G","2019–ปัจจุบัน","E","PY-VPTS",231,"etp"],
 ["CX-8","2.5 Skyactiv-G","2019–ปัจจุบัน","E","PY-VPS",194,"erp"],
-["CX-9","2.5 เทอร์โบ Skyactiv-G","2016–2022","E","PY-VPTS",250,"etrp"],
+["CX-9","3.7 V6","2009–2015","D","MZI (Cyclone)",273,"c"],
+["CX-9","2.5 เทอร์โบ Skyactiv-G (นำเข้า)","2016–2022","E","PY-VPTS",250,"etrp"],
+["Tribute","2.3","2003–2008","C","L3",157,""],
+["Tribute","3.0 V6","2003–2008","D","AJ",200,""],
 ["MX-5","1.8","2001–2005","B","BP",0,"c"],
 ["MX-5","2.0","2005–2015","B","LF",0,"v"],
 ["MX-5","1.5 / 2.0 Skyactiv-G","2016–ปัจจุบัน","E","P5-VPS / PE-VPS",184,"er"],
@@ -354,12 +356,13 @@ const OTHER={
 ["Xpander / Xpander Cross","1.5","2018–ปัจจุบัน","A","4A91",105,"v"],
 ["Xpander / Xpander Cross","1.6 HEV ไฮบริด","2024–ปัจจุบัน","A","4A92",95,"hvcw"],
 ["Xforce","1.6 HEV ไฮบริด","2025–ปัจจุบัน","A","4A92",95,"hvcw"],
-["Eclipse Cross","1.5 เทอร์โบ (หัวฉีดคู่)","2018–2023","G","4B40",163,"dt"],
+["Eclipse Cross","1.5 เทอร์โบ หัวฉีดคู่ (นำเข้า)","2018–2023","G","4B40",163,"dt"],
 ["Space Wagon","2.4","2004–2012","C","4G69",0,""],
 ["Outlander PHEV","2.4 ปลั๊กอินไฮบริด","2020–ปัจจุบัน","C","4B12",128,"hc"],
-["Pajero","3.5 V6","2000–2006","D","6G74",0,"c"],
+["Pajero","3.5 V6","2000–2006","D","6G74",203,"c"],
+["Pajero Sport","2.4 เบนซิน","2011–2014","C","4G64",128,"c"],
 ["Pajero Sport","3.0 V6","2008–2015","D","6B31",219,""],
-["Triton","2.4 เบนซิน","2005–2015","C","4G64",0,"c"]
+["Triton","2.4 เบนซิน / CNG","2005–2020","C","4G64",128,"c"]
 ],
 "Nissan":[
 ["Sunny","1.6","2000–2006","A","QG16DE",0,"v"],
@@ -368,7 +371,7 @@ const OTHER={
 ["Almera","1.2","2011–2019","A","HR12DE",0,"v"],
 ["Almera","1.0 เทอร์โบ (3 สูบ)","2019–ปัจจุบัน","E3","HRA0",100,"et"],
 ["Note","1.2","2017–2022","A","HR12DE",0,"v"],
-["Kicks","1.2 / 1.3 e-Power","2020–ปัจจุบัน","?","HR12DE",0,"h"],
+["Kicks","1.2 e-Power","2020–ปัจจุบัน","?","HR12DE",0,"h"],
 ["Tiida","1.6","2006–2012","A","HR16DE",0,"v"],
 ["Tiida","1.8","2006–2012","B","MR18DE",0,"v"],
 ["Livina","1.6","2008–2017","A","HR16DE",0,"v"],
@@ -394,14 +397,15 @@ const OTHER={
 ["X-Trail","2.0 ฉีดตรง (T32)","2014–2020","E3","MR20DD",144,"ec"],
 ["X-Trail","2.5 (T32)","2014–2020","C","QR25DE",171,"v"],
 ["X-Trail","2.0 ไฮบริด (T32)","2015–2020","E3","MR20DD",144,"hec"],
-["X-Trail","1.5 เทอร์โบ e-Power","2025–ปัจจุบัน","E3","KR15DDT",158,"hetcw"],
-["Serena","2.0 S-Hybrid","2016–2023","E3","MR20DD",150,"hec"],
-["Serena","1.4 e-Power","2024–ปัจจุบัน","?","HR14DDF",0,"h"],
+["X-Trail","1.5 เทอร์โบ e-Power","2025–ปัจจุบัน","E3","KR15DDT",144,"hetcw"],
+["Serena","2.0 S-Hybrid (C27)","2016–2025","E3","MR20DD",150,"hec"],
+["Serena","1.4 e-Power (C28)","2025–ปัจจุบัน","?","HR14DDF",0,"hw"],
 ["Elgrand","2.5","2010–2015","C","QR25DE",0,"v"],
-["Elgrand","3.5 V6","2010–2015","D","VQ35DE",0,"v"],
+["Elgrand","3.5 V6","2010–2015","D","VQ35DE",280,"v"],
 ["Cube","1.4 / 1.5","2002–2015","A","CR14 / HR15",0,"c"],
 ["350Z","3.5 V6","2003–2009","D","VQ35DE / VQ35HR",306,"c"],
-["370Z","3.7 V6","2009–2020","D","VQ37VHR",332,"c"]
+["370Z","3.7 V6","2009–2020","D","VQ37VHR",332,"c"],
+["Frontier / Navara","2.4 / 2.5 เบนซิน","2002–2014","C","KA24DE / QR25DE",150,"vc"]
 ],
 "Suzuki":[
 ["Caribian","1.3","1991–2005","A","G13",0,"c"],
@@ -412,8 +416,10 @@ const OTHER={
 ["Ciaz","1.2","2015–2025","A","K12B",0,"v"],
 ["Celerio","1.0","2014–2025","A","K10B",0,"v"],
 ["Ertiga","1.4","2013–2016","A","K14B",0,"v"],
-["Ertiga","1.5 / Smart Hybrid","2019–2025","A","K15B",105,"hc"],
-["XL7","1.5 / Smart Hybrid","2020–ปัจจุบัน","A","K15B",105,"hc"],
+["Ertiga","1.5","2019–2022","A","K15B",105,"c"],
+["Ertiga","1.5 Smart Hybrid","2022–2025","A","K15B",105,"hc"],
+["XL7","1.5","2020–2023","A","K15B",105,"c"],
+["XL7","1.5 Smart Hybrid","2024–ปัจจุบัน","A","K15B",105,"hc"],
 ["Jimny","1.5","2019–ปัจจุบัน","A","K15B",102,""],
 ["Vitara / Grand Vitara","2.0","2005–2014","B","J20A",0,""],
 ["APV","1.6","2005–2013","A","G16A",0,""],
@@ -447,6 +453,7 @@ const OTHER={
 ["MG5","1.5 โฉมใหม่","2021–ปัจจุบัน","A","15S4C (NSE)",114,"c"],
 ["MG6","1.8 เทอร์โบ","2014–2017","?","18K4G",161,"t"],
 ["ZS","1.5","2017–2025","A","15S4C",114,""],
+["ZS","1.5 Hybrid+","2025–ปัจจุบัน","A","15S4C / Hybrid",102,"hcw"],
 ["VS HEV","1.5 ไฮบริด","2022–ปัจจุบัน","A","15S4C",109,"hcw"],
 ["GS","1.5 เทอร์โบ TGI","2016–2019","E3","15E4E",167,"et"],
 ["GS","2.0 เทอร์โบ TGI","2016–2019","E3","20L4E",218,"et"],
@@ -456,30 +463,30 @@ const OTHER={
 "GWM / Haval":[
 ["Haval Jolion","1.5 HEV ไฮบริด","2021–ปัจจุบัน","A","GW4G15H",95,"hcw"],
 ["Haval H6","1.5 เทอร์โบ HEV / PHEV","2021–ปัจจุบัน","E3","GW4B15D / GW4B15L",150,"hetw"],
-["Tank 300","2.0 เทอร์โบ HEV","2023–ปัจจุบัน","E3","GW4N20",244,"hetw"]
+["Tank 300","2.0 เทอร์โบ HEV","2023–ปัจจุบัน","E3","GW4N20",244,"hetw"],
+["Tank 500","2.0 เทอร์โบ HEV","2023–ปัจจุบัน","E3","GW4N20",244,"hetw"]
 ],
-"BYD / Chery / Changan":[
-["BYD Sealion 6","1.5 DM-i ปลั๊กอินไฮบริด","2024–ปัจจุบัน","A","BYD472QA (MPI)",98,"hcw"],
-["BYD Sealion 6 / Song","1.5 เทอร์โบ DM-i","2024–ปัจจุบัน","E3","BYD476ZQG (1.5T)",139,"hetcw"],
-["Jaecoo 7 / Chery Tiggo","1.6 เทอร์โบ","2024–ปัจจุบัน","E3","SQRF4J16",197,"etw"],
-["Jaecoo 7 SHS","1.5 เทอร์โบ PHEV","2024–ปัจจุบัน","E3","SQRH4J15",143,"hetw"],
-["Changan Alsvin","1.5 (ต่างประเทศ/นำเข้า)","2022–ปัจจุบัน","A","JL473QF",107,"c"]
+"BYD / Jaecoo":[
+["BYD Seal 5 DM-i","1.5 ปลั๊กอินไฮบริด","2025–ปัจจุบัน","A","BYD472QC (MPI)",98,"hcw"],
+["BYD Sealion 5 DM-i","1.5 ปลั๊กอินไฮบริด","2026–ปัจจุบัน","A","BYD472QC (MPI)",98,"hcw"],
+["BYD Sealion 6 DM-i","1.5 ปลั๊กอินไฮบริด","2024–ปัจจุบัน","A","BYD472QA (MPI)",98,"hcw"],
+["Jaecoo 7 SHS","1.5 เทอร์โบ PHEV","2025–ปัจจุบัน","E3","SQRH4J15",143,"hetw"]
 ],
 "Hyundai":[
-["H-1 / Grand Starex","2.4 เบนซิน","2008–2018","C","G4KG",175,"v"],
+["H-1 / Maesto","2.4 เบนซิน (ไม่ใช่ 2.5 ดีเซล)","2008–2012","C","G4KG",175,"vc"],
+["Elantra","1.8","2012–2016","B","G4NB",150,"v"],
 ["Stargazer","1.5","2023–ปัจจุบัน","A","G4FL",115,"w"],
 ["Creta","1.5","2022–ปัจจุบัน","A","G4FL",115,"w"],
 ["Sonata","2.0 / 2.4","2005–2014","C","G4KD / G4KE",178,"vc"],
-["Tucson","2.0 เบนซิน","2010–2016","B","G4KD / G4NA",166,"vc"],
-["Tucson","1.6 เทอร์โบ / GDI","2016–2021","E","G4FD / G4FJ",177,"etp"],
-["Santa Fe","2.4 GDI / 2.5","2015–2023","E","G4KJ / G4KN",188,"ec"]
+["Tucson","2.0 เบนซิน (โฉมแรก)","2010–2016","B","G4KD / G4NA",166,"vc"],
+["Santa Fe","1.6 เทอร์โบ Hybrid","2025–ปัจจุบัน","E","G4FT",180,"hetcw"]
 ],
 "Kia":[
-["Carnival","2.4 / 3.5 V6 (โฉมเก่า)","2006–2014","D","G6DC",272,"c"],
-["Carnival","3.3 V6 GDI","2015–2020","F","G6DT",270,"ec"],
-["Soul","1.6","2009–2014","A","G4FC",124,"v"],
-["Soul","1.6 GDI","2014–2018","E","G4FD",135,"e"],
-["Sportage","2.0","2011–2016","B","G4KD",166,"vc"]
+["Carnival","2.4 / 2.5 V6 เบนซิน (โฉมแรก)","2001–2008","D","KV6 / G4JS",175,"vc"],
+["Picanto","1.2","2011–2015","A","G4LA",87,""],
+["Soul","1.6 (โฉมแรก)","2009–2013","A","G4FC",124,"v"],
+["Soul","2.0 (โฉมสอง)","2014–2017","B","G4NA",154,"v"],
+["Sportage","2.0 เบนซิน","2011–2016","B","G4KD",166,"vc"]
 ],
 "Chevrolet":[
 ["Zafira","1.8","2000–2006","B","Z18XE",0,""],
@@ -493,13 +500,15 @@ const OTHER={
 ["Sonic","1.4","2012–2015","A","A14XER",0,"c"],
 ["Sonic","1.6","2012–2015","A","A16XER",0,"c"],
 ["Spin","1.5","2013–2015","A","B15D2",107,"c"],
-["Captiva","2.4","2007–2016","C","LE5 / LE9",167,"c"],
-["Captiva","1.5 เทอร์โบ (โฉมใหม่)","2019–2020","B","LJ0",143,"tc"],
-["Lumina","3.8 V6","2003–2008","D","L36",0,"c"]
+["Captiva","2.4 เบนซิน","2007–2016","C","LE5 / LE9",167,"c"],
+["Captiva","1.5 เทอร์โบ (โฉมใหม่)","2019–2020","B","LJO (MPI)",143,"tc"],
+["Lumina","3.8 V6","2003–2008","D","L36",205,"c"]
 ],
 "Ford":[
 ["Laser","1.6","2000–2005","A","ZM",0,"c"],
 ["Laser","1.8","2000–2005","B","FP",0,"c"],
+["Tierra","1.6","2002–2007","A","ZM",106,"c"],
+["Tierra","1.8","2002–2007","B","FP",122,"c"],
 ["Escape","2.3","2003–2012","C","L3",0,""],
 ["Escape","3.0 V6","2003–2007","D","AJ",0,""],
 ["Focus","1.8","2005–2012","B","L8 (Duratec)",0,"c"],
@@ -512,7 +521,7 @@ const OTHER={
 ["Fiesta","1.6","2010–2016","A","Duratec Ti-VCT",0,""],
 ["Fiesta","1.0 EcoBoost เทอร์โบ","2013–2018","E","EcoBoost 1.0",125,"et"],
 ["EcoSport","1.5","2014–2018","A","Duratec Ti-VCT",110,""],
-["Explorer","3.5 V6","2011–2019","D","Duratec 3.5",290,"c"],
+["Ranger","2.5 เบนซิน / CNG","2009–2014","C","Duratec 2.5",0,"cn"],
 ["Mustang","2.3 EcoBoost เทอร์โบ","2015–ปัจจุบัน","E","EcoBoost 2.3",300,"et"],
 ["Mustang","5.0 V8","2015–ปัจจุบัน","?","Coyote",450,"dc"]
 ],
@@ -615,6 +624,19 @@ const OTHER={
 ["Countryman S","2.0","2017–2023","E","B48",192,"et"],
 ["Countryman","ปลั๊กอินไฮบริด","2017–2023","?","B38",136,"h"],
 ["Cooper / Countryman โฉมใหม่","เบนซิน","2024–ปัจจุบัน","?","ดูที่รถ",0,"t"]
+],
+"Volvo":[
+["940","2.3","1991–1998","B","B230FB / B230FD",131,"c"],
+["940","2.3 เทอร์โบ","1991–1998","C","B230FT / B230FK",165,"tc"],
+["960 / S90 (โฉมแรก)","2.5 / 3.0 (6 สูบ)","1991–1998","D","B6254 / B6304",204,"c"],
+["850 / S70 / V70","2.3 / 2.4 (5 สูบ)","1993–2000","D","B5234 / B5244 / B5254",170,"c"],
+["850 / S70 / V70","2.3 เทอร์โบ T5 (5 สูบ)","1994–2000","D","B5234T",225,"tc"],
+["S40 / V40 (โฉมแรก)","1.8 / 2.0","1997–2004","B","B4184 / B4204",140,"c"],
+["S40 / V40 (โฉมแรก)","2.0 เทอร์โบ","1998–2004","C","B4204T",165,"tc"],
+["S40 / V50","2.0","2005–2012","B","B4204S3",145,""],
+["S60 / V70 / S80 / XC70 / XC90","2.3–2.5 เทอร์โบ (5 สูบ)","2001–2012","D","B5234T / B5244T / B5254T",210,"tc"],
+["S60 / V60 / S80 / XC60","1.6 / 2.0 เทอร์โบ GTDi","2010–2016","E","B4164T / B4204T6 / T7",203,"etc"],
+["S60 / V60 / S90 / XC40 / XC60 / XC90","2.0 เทอร์โบ / T8 ปลั๊กอินไฮบริด","2015–ปัจจุบัน","?","Drive-E (B4204T)",0,"htc"]
 ]
 };
 const ALL={Toyota:CARS,...OTHER};
@@ -635,19 +657,30 @@ const R={
   ex:["KME EXTREME",408]
 };
 
+const INJ_FENIX_PORT = "KME FENIX BLUE (หัวฉีดเร็ว KME)";
+const INJ_FENIX_PORT_2 = "KME FENIX BLUE 2 ชุด (หัวฉีดเร็ว KME)";
 const INJ_FENIX = "KME FENIX BLUE (หัวฉีดเร็วสำหรับฉีดตรง)";
 const INJ_FENIX_2 = "KME FENIX BLUE 2 ชุด (หัวฉีดเร็ว 6–8 สูบ)";
 
-const GROUP={
-  A:[[R.at09,R.mu6],["Rail IG1","Valtek Type 30","Dawon เหลือง"]],
-  B:[[R.at09,R.mu8],["Rail IG1","Valtek Type 30","Dawon ดำ/แดง"]],
-  C:[[R.xp,R.s6,R.s8],["Valtek Type 30 BFC","Dawon แดง/เขียว","KME FENIX BLUE"]],
-  D:[[R.at13,R.mg,R.gt,R.ex],["Valtek Type 30 BFC 2 ราง","Dawon ตามขนาดเครื่อง","KME FENIX BLUE 2 ชุด"]],
-  D8:[[R.at13,R.mg,R.gt,R.ex],["Valtek Type 30 BFC 2 ราง","Dawon 8 หัว","KME FENIX BLUE 2 ชุด"]],
-  E:[[R.mu8,R.xp,R.s8,R.gt,R.at13],[INJ_FENIX,"Dawon ตามขนาดเครื่อง","Valtek Type 30"]],
-  E3:[[R.mu8,R.xp,R.s8,R.gt],[INJ_FENIX,"Dawon ตามขนาดเครื่อง"]],
-  F:[[R.at13,R.gt,R.ex],[INJ_FENIX_2,"Dawon ตามขนาดเครื่อง"]],
-  G:[[R.xp,R.s8,R.gt],[INJ_FENIX,"Dawon ตามขนาดเครื่อง","Valtek Type 30"]]
+// ชุดแก๊ส KME: รองรับหัวฉีดมาตรฐาน, หัวฉีดเกาหลี HANA H2001 และหัวฉีดเร็ว KME FENIX BLUE ครบทุกกลุ่ม
+const KME_GROUP={
+  A:[[R.at09,R.mu6],["Rail IG1","Valtek Type 30","HANA H2001 (ดำ/ม่วง)",INJ_FENIX_PORT]],
+  B:[[R.at09,R.mu8],["Rail IG1","Valtek Type 30","HANA H2001 (แดง/ดำ)",INJ_FENIX_PORT]],
+  C:[[R.xp,R.s6,R.s8],["Valtek Type 30 BFC","HANA H2001 (เขียว/แดง)",INJ_FENIX_PORT]],
+  D:[[R.at13,R.mg,R.gt,R.ex],["Valtek Type 30 BFC 2 ราง","HANA H2001 (5–6 หัว ตามแรงม้า)",INJ_FENIX_PORT_2]],
+  D8:[[R.at13,R.mg,R.gt,R.ex],["Valtek Type 30 BFC 2 ราง","HANA H2001 (8 หัว ตามแรงม้า)",INJ_FENIX_PORT_2]],
+  E:[[R.mu8,R.xp,R.s8,R.gt,R.at13],[INJ_FENIX,"HANA H2001 (เขียว/น้ำเงิน)","Valtek Type 30"]],
+  E3:[[R.mu8,R.xp,R.s8,R.gt],[INJ_FENIX,"HANA H2001 (เขียว/น้ำเงิน)"]],
+  F:[[R.at13,R.gt,R.ex],[INJ_FENIX_2,"HANA H2001 2 ชุด (เขียว/น้ำเงิน)"]],
+  G:[[R.xp,R.s8,R.gt],[INJ_FENIX,"HANA H2001 (เขียว/น้ำเงิน)","Valtek Type 30"]]
+};
+
+// ชุดแก๊ส AEB: จับคู่เฉพาะหัวฉีดแก๊สแบบรางธรรมดา 3 โอห์ม (Rail IG1 / Valtek Type 30)
+const AEB_GROUP={
+  A:[[R.at09,R.mu6],["Rail IG1","Valtek Type 30"]],
+  B:[[R.at09,R.mu8],["Rail IG1","Valtek Type 30"]],
+  C:[[R.xp,R.s6,R.s8],["Rail IG1","Valtek Type 30 BFC"]],
+  D:[[R.at13,R.mg,R.gt,R.ex],["Valtek Type 30 BFC 2 ราง","Rail IG1 2 ราง"]]
 };
 
 function selectReducers(group, reducers, hp){
@@ -659,8 +692,8 @@ function selectReducers(group, reducers, hp){
   return reducers.filter(r=>!hp || r[1]>=hp);
 }
 
-function kits(group,prefix,hp){
-  const [allReducers,injectors]=GROUP[group];
+function kits(table,group,prefix,hp){
+  const [allReducers,injectors]=table[group];
   const reducers=selectReducers(group,allReducers,hp);
   const out=[];let n=0;
   for(const r of allReducers){
@@ -674,34 +707,47 @@ function kits(group,prefix,hp){
   return out;
 }
 
-function tiers(group,hp){
-  if(group==="D")return[
-    {tierKey:"KME_EXPERT_6",name:"KME NEVO-SKY JET EXPERT (6 สูบ)",sub:"กล่องโปแลนด์ สำหรับเครื่อง 6 สูบ · รับประกัน 1 ปี",list:kits("D","D",hp)},
-    {tierKey:"AEB_MP6C",name:"AEB MP6C OBD (6 สูบ)",sub:"กล่องอิตาลี 5–6 สูบ เชื่อมต่อ OBD · รับประกัน 1 ปี",list:kits("D","MD",hp)}
-  ];
+function canUseAEB(group,hp,flags="",code=""){
+  if(flags.includes("h")||flags.includes("t"))return false;
+  if(code.includes("K12M"))return false;
+  if(group==="D")return !hp||hp<=270;
+  if(["A","B","C"].includes(group))return !hp||hp<=180;
+  return false;
+}
+
+function tiers(group,hp,flags="",code=""){
+  if(group==="D"){
+    const out=[{tierKey:"KME_EXPERT_6",name:"KME NEVO-SKY JET EXPERT (6 สูบ)",sub:"กล่องโปแลนด์ สำหรับเครื่อง 5–6 สูบ · มีตัวเลือก KME FENIX BLUE · รับประกัน 1 ปี",list:kits(KME_GROUP,"D","D",hp)}];
+    if(canUseAEB(group,hp,flags,code))out.push({tierKey:"AEB_MP6C",name:"AEB MP6C OBD (6 สูบ)",sub:"กล่องอิตาลี 5–6 สูบ เชื่อมต่อ OBD · ชุดหัวฉีดรางมาตรฐาน · รับประกัน 1 ปี",list:kits(AEB_GROUP,"D","MD",hp)});
+    return out;
+  }
   if(group==="D8")return[
-    {tierKey:"KME_EXPERT_8",name:"KME NEVO-SKY JET EXPERT (8 สูบ)",sub:"กล่องโปแลนด์ รองรับสูงสุด 8 สูบ · รับประกัน 1 ปี",list:kits("D8","D8",hp)}
+    {tierKey:"KME_EXPERT_8",name:"KME NEVO-SKY JET EXPERT (8 สูบ)",sub:"กล่องโปแลนด์ รองรับสูงสุด 8 สูบ · มีตัวเลือก KME FENIX BLUE · รับประกัน 1 ปี",list:kits(KME_GROUP,"D8","D8",hp)}
   ];
   if(group==="G")return[
-    {tierKey:"KME_DUAL",name:"KME NEVO-SKY DUAL (หัวฉีดคู่)",sub:"สำหรับเครื่องหัวฉีดคู่ DI+MPI · แนะนำคู่หัวฉีด KME FENIX BLUE · รับประกัน 1 ปี",list:kits("G","G",hp)}
+    {tierKey:"KME_DUAL",name:"KME NEVO-SKY DUAL (หัวฉีดคู่)",sub:"สำหรับเครื่องหัวฉีดคู่ DI+MPI · แนะนำคู่หัวฉีด KME FENIX BLUE · รับประกัน 1 ปี",list:kits(KME_GROUP,"G","G",hp)}
   ];
   if(group==="E3")return[
-    {tierKey:"KME_DIRECT_M3",name:"KME NEVO-SKY DIRECT MODEL 3",sub:"กล่องฉีดตรงรุ่นใหม่ สำหรับเทอร์โบยุคใหม่ / รถจีน · แนะนำหัวฉีด KME FENIX BLUE · รับประกัน 1 ปี",list:kits("E3","M3",hp)}
+    {tierKey:"KME_DIRECT_M3",name:"KME NEVO-SKY DIRECT MODEL 3",sub:"กล่องฉีดตรงรุ่นใหม่ สำหรับเทอร์โบยุคใหม่ / รถจีน · แนะนำหัวฉีด KME FENIX BLUE · รับประกัน 1 ปี",list:kits(KME_GROUP,"E3","M3",hp)}
   ];
   if(group==="E")return[
-    {tierKey:"KME_DIRECT_4",name:"KME NEVO-SKY DIRECT (3–4 สูบ)",sub:"สำหรับเครื่องฉีดตรง · แนะนำคู่หัวฉีดเร็ว KME FENIX BLUE · รับประกัน 1 ปี",list:kits("E","E",hp)}
+    {tierKey:"KME_DIRECT_4",name:"KME NEVO-SKY DIRECT (3–4 สูบ)",sub:"สำหรับเครื่องฉีดตรง · แนะนำคู่หัวฉีดเร็ว KME FENIX BLUE · รับประกัน 1 ปี",list:kits(KME_GROUP,"E","E",hp)}
   ];
   if(group==="F")return[
-    {tierKey:"KME_DIRECT_68",name:"KME NEVO-SKY DIRECT (6–8 สูบ)",sub:"ชุดฉีดตรง Master-Slave สำหรับ 6–8 สูบ · แนะนำหัวฉีด KME FENIX BLUE · รับประกัน 1 ปี",list:kits("F","F",hp)}
+    {tierKey:"KME_DIRECT_68",name:"KME NEVO-SKY DIRECT (6–8 สูบ)",sub:"ชุดฉีดตรง Master-Slave สำหรับ 6–8 สูบ · แนะนำหัวฉีด KME FENIX BLUE · รับประกัน 1 ปี",list:kits(KME_GROUP,"F","F",hp)}
   ];
-  return[
-    {tierKey:"EG_AV32",name:"EuropeGas Avance32",sub:"ชุดที่ร้านใช้ประจำ · รับประกัน 2 ปี",list:[{code:"X1",reducer:"Tomasetto",injector:"Rail IG1",fenix:false}]},
-    {tierKey:"AEB_MP48_OBD",name:"AEB MP48 OBD",sub:"กล่องอิตาลี เชื่อมต่อ OBD ปรับจูนอัตโนมัติ · รับประกัน 1 ปี",list:kits(group,"O"+group,hp)},
-    {tierKey:"AEB_MP48",name:"AEB MP48",sub:"กล่องอิตาลี รุ่นมาตรฐาน 3–4 สูบ · รับประกัน 1 ปี",list:kits(group,"M"+group,hp)},
-    {tierKey:"KME_ECO",name:"KME NEVO-SKY JET ECO",sub:"กล่องโปแลนด์ รุ่นประหยัด · รับประกัน 1 ปี",list:kits(group,group,hp)},
-    {tierKey:"KME_OBD",name:"KME NEVO-SKY JET OBD",sub:"กล่องโปแลนด์ เชื่อมต่อ OBD · รับประกัน 1 ปี",list:kits(group,group+"O",hp)},
-    {tierKey:"KME_EXPERT_4",name:"KME NEVO-SKY JET EXPERT",sub:"กล่องโปแลนด์ รุ่นสูง ฟังก์ชันครบ · รับประกัน 1 ปี",list:kits(group,group+"E",hp)}
+  const out=[
+    {tierKey:"EG_AV32",name:"EuropeGas Avance32",sub:"ชุดที่ร้านใช้ประจำ · รับประกัน 2 ปี",list:[{code:"X1",reducer:"Tomasetto",injector:"Rail IG1",fenix:false}]}
   ];
+  if(canUseAEB(group,hp,flags,code))out.push(
+    {tierKey:"AEB_MP48",name:"AEB MP48",sub:"กล่องอิตาลี รุ่นมาตรฐาน 3–4 สูบ · ชุดหัวฉีดรางมาตรฐาน · รับประกัน 1 ปี",list:kits(AEB_GROUP,group,"M"+group,hp)}
+  );
+  out.push(
+    {tierKey:"KME_ECO",name:"KME NEVO-SKY JET ECO",sub:"กล่องโปแลนด์ รุ่นประหยัด · เลือกหัวฉีด HANA / KME FENIX BLUE ได้ · รับประกัน 1 ปี",list:kits(KME_GROUP,group,group,hp)},
+    {tierKey:"KME_OBD",name:"KME NEVO-SKY JET OBD",sub:"กล่องโปแลนด์ เชื่อมต่อ OBD · เลือกหัวฉีด HANA / KME FENIX BLUE ได้ · รับประกัน 1 ปี",list:kits(KME_GROUP,group,group+"O",hp)},
+    {tierKey:"KME_EXPERT_4",name:"KME NEVO-SKY JET EXPERT",sub:"กล่องโปแลนด์ รุ่นสูง ฟังก์ชันครบ · เลือกหัวฉีด HANA / KME FENIX BLUE ได้ · รับประกัน 1 ปี",list:kits(KME_GROUP,group,group+"E",hp)}
+  );
+  return out;
 }
 
 const $=id=>document.getElementById(id);
@@ -788,13 +834,14 @@ function show(){
   if(flags.includes("d"))notes.push("เครื่องหัวฉีดคู่ (ฉีดตรง + ฉีดพอร์ต) ใช้ชุดกล่องเฉพาะทาง ช่างต้องเช็กรหัสเครื่องก่อนรับงาน");
   if(flags.includes("r"))notes.push("รุ่นนี้ใช้กล่อง KME DIRECT เวอร์ชัน RL โดยเฉพาะ เพื่อป้องกันไฟโชว์วงจรหัวฉีด");
   if(flags.includes("p"))notes.push("รุ่นนี้แนะนำติดตั้งอุปกรณ์จำลองแรงดันปั๊ม (EZP) เพิ่มเติมตามสเปก KME");
-  if(flags.includes("t"))notes.push("เครื่องเทอร์โบ ช่างต้องดูรถและพื้นที่วางหม้อต้ม/หัวฉีดก่อน");
+  if(flags.includes("t"))notes.push("เครื่องเทอร์โบ แนะนำเลือกหัวฉีดความเร็วสูง (HANA H2001 หรือ KME FENIX BLUE) ช่างต้องดูพื้นที่ติดตั้งก่อน");
   if(flags.includes("f"))notes.push("เครื่องสูบนอน (Boxer) ช่างต้องดูพื้นที่ติดตั้งในห้องเครื่องก่อน");
   if(flags.includes("v"))notes.push("เครื่องรุ่นนี้ควรเช็กระยะวาล์วตามรอบเมื่อใช้แก๊ส");
   if(flags.includes("c"))notes.push("ช่างต้องดูรหัสเครื่องที่รถจริงก่อนยืนยันชุด");
   if(flags.includes("y"))notes.push("ปีของรุ่นนี้เป็นค่าประมาณ ดูจากเล่มทะเบียน");
   if(flags.includes("w"))notes.push("ถ้ารถยังอยู่ในประกันศูนย์ การติดแก๊สอาจกระทบประกัน เช็กก่อนติด");
   if(flags.includes("n"))notes.push("รถ CNG จากโรงงาน เปลี่ยนเป็น LPG ต้องถอดถังและอุปกรณ์ CNG ออก และแจ้งแก้เล่มทะเบียน ช่างต้องดูรถก่อน");
+  if(code.includes("K12M"))notes.push("เครื่อง 4 สูบ 8 หัวฉีดพอร์ต (Dualjet) ต้องใช้อุปกรณ์ตัดสัญญาณ 8 หัวฉีดและแนะนำหัวฉีดความเร็วสูง");
   if(notes.length)box.append(el("div",{className:"note"},...notes.map(t=>el("div",{textContent:"• "+t}))));
 
   const msg=el("p");
@@ -824,7 +871,7 @@ function show(){
       return "สอบถามราคา";
     };
 
-    tiers(group,hp).forEach((t,i)=>{
+    tiers(group,hp,flags,code).forEach((t,i)=>{
       const d=el("details",{open:i===0},el("summary",{},
         el("strong",{textContent:t.name}),el("small",{textContent:`${t.sub} · ${t.list.length} แบบ`})));
       for(const k of t.list){
@@ -835,7 +882,7 @@ function show(){
           updateMessage();
         }});
         const titleSpan=el("span",{className:"t"},`หม้อต้ม ${k.reducer}`);
-        if(k.fenix)titleSpan.append(el("span",{className:"badge",textContent:"แนะนำฉีดตรง"}));
+        if(k.fenix)titleSpan.append(el("span",{className:"badge",textContent:["E","E3","F","G"].includes(group)?"แนะนำฉีดตรง":"หัวฉีดเร็ว KME"}));
         titleSpan.append(el("small",{textContent:`หัวฉีดแก๊ส ${k.injector} · รหัสชุด ${k.code}`}));
         const pSpan=el("span",{className:"p",textContent:formatKitPrice(pVal)});
         priceNodes.push({node:pSpan,base:pVal});
